@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Report a Fault</h3>
+<div class="card"><div class="card-body">
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="form-label">Equipment</label>
+    <select name="equip_id" class="form-select mb-3" required>
+      {% for e in eq %}<option value="{{ e.equip_id }}">{{ e.name }}</option>{% endfor %}
+    </select>
+    <label class="form-label">What is wrong?</label>
+    <textarea name="issue" class="form-control mb-3" rows="3" required></textarea>
+    <label class="form-label">Priority</label>
+    <select name="priority" class="form-select mb-3">
+      <option>Low</option><option selected>Medium</option><option>High</option>
+    </select>
+    <button class="btn btn-dark">Submit ticket</button>
+  </form>
+</div></div>
+{% endblock %}

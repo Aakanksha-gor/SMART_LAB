@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>My Bookings</h3>
+<div class="table-responsive"><table class="table bg-white">
+  <tr><th>Lab</th><th>Date</th><th>Slot</th><th>Purpose</th><th>Status</th><th></th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.lab_name }}</td><td>{{ r.booking_date }}</td><td>{{ r.label }}</td><td>{{ r.purpose }}</td>
+    <td><span class="badge bg-{{ {'Approved':'success','Pending':'warning','Rejected':'danger','Cancelled':'secondary'}[r.status] }}">{{ r.status }}</span></td>
+    <td>{% if r.status in ['Pending','Approved'] %}
+      <form method="post" action="{{ url_for('cancel', booking_id=r.booking_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Cancel</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="text-muted">No bookings yet</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

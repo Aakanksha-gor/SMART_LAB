@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Audit Log</h3>
+<div class="table-responsive"><table class="table bg-white">
+  <tr><th>When</th><th>Table</th><th>Record</th><th>Action</th><th>By (user id)</th><th>Details</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.changed_at }}</td><td>{{ r.table_name }}</td><td>{{ r.record_id }}</td><td>{{ r.action }}</td><td>{{ r.changed_by }}</td><td>{{ r.details }}</td></tr>
+  {% else %}<tr><td colspan="6" class="text-muted">Nothing logged yet</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

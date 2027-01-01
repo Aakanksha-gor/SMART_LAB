@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Equipment</h3>
+<div class="table-responsive"><table class="table bg-white">
+  <tr><th>Lab</th><th>Equipment</th><th>Category</th><th>Status</th><th>Next service</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.lab_name }}</td><td>{{ r.equip_name }}</td><td>{{ r.category }}</td>
+    <td><span class="badge bg-{{ {'Working':'success','Under Repair':'danger','Retired':'secondary'}[r.status] }}">{{ r.status }}</span></td>
+    <td>{{ r.next_due_date or '-' }}</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

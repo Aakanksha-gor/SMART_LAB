@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4"><div class="col-md-5">
+  <div class="card shadow-sm"><div class="card-body">
+    <h4 class="mb-3">Create student account</h4>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input class="form-control mb-3" name="name" placeholder="Full name" required>
+      <input class="form-control mb-3" type="email" name="email" placeholder="Email" required>
+      <select name="dept_id" class="form-select mb-3" required>
+        {% for d in depts %}<option value="{{ d.dept_id }}">{{ d.dept_name }}</option>{% endfor %}
+      </select>
+      <input class="form-control mb-1" type="password" name="password" placeholder="Password" minlength="8" required>
+      <div class="form-text mb-3">At least 8 characters, letters and numbers.</div>
+      <input class="form-control mb-3" type="password" name="confirm" placeholder="Repeat password" required>
+      <button class="btn btn-dark w-100">Register</button>
+    </form>
+    <hr><a href="{{ url_for('login') }}">Back to login</a>
+  </div></div>
+</div></div>
+{% endblock %}

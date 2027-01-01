@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Dashboard</h3>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><h2>{{ stats.labs }}</h2>Active labs</div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><h2>{{ stats.pending }}</h2>Pending bookings</div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><h2>{{ stats.open_tickets }}</h2>Open tickets</div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><h2>{{ stats.repair }}</h2>Under repair</div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card"><div class="card-header">Lab utilization (last 30 days)</div>
+    <table class="table mb-0"><tr><th>Lab</th><th>Bookings</th><th>Used %</th></tr>
+    {% for r in util %}<tr><td>{{ r.lab_name }}</td><td>{{ r.total_bookings }}</td><td>{{ r.utilization_pct_30d }}</td></tr>{% endfor %}
+    </table></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-header">Most faulty equipment</div>
+    <table class="table mb-0"><tr><th>Equipment</th><th>Lab</th><th>Faults</th></tr>
+    {% for r in faulty %}<tr><td>{{ r.equip_name }}</td><td>{{ r.lab_name }}</td><td>{{ r.fault_count }}</td></tr>
+    {% else %}<tr><td colspan="3" class="text-muted">No faults yet</td></tr>{% endfor %}
+    </table></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-header">Technician workload</div>
+    <table class="table mb-0"><tr><th>Technician</th><th>Active</th><th>Resolved</th></tr>
+    {% for r in workload %}<tr><td>{{ r.name }}</td><td>{{ r.active_tickets or 0 }}</td><td>{{ r.resolved_tickets or 0 }}</td></tr>{% endfor %}
+    </table></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-header">Service due in next 14 days</div>
+    <table class="table mb-0"><tr><th>Equipment</th><th>Lab</th><th>Due</th></tr>
+    {% for r in due %}<tr><td>{{ r.equip_name }}</td><td>{{ r.lab_name }}</td><td>{{ r.next_due_date }}</td></tr>
+    {% else %}<tr><td colspan="3" class="text-muted">Nothing due</td></tr>{% endfor %}
+    </table></div></div>
+</div>
+{% endblock %}

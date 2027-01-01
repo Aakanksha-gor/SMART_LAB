@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Book a Lab</h3>
+<div class="card mb-4"><div class="card-body">
+  <form method="post" class="row g-3"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-3"><label class="form-label">Lab</label>
+      <select name="lab_id" class="form-select" required>
+        {% for l in labs %}<option value="{{ l.lab_id }}" {% if selected|string == l.lab_id|string %}selected{% endif %}>{{ l.lab_name }}</option>{% endfor %}
+      </select></div>
+    <div class="col-md-3"><label class="form-label">Date</label>
+      <input type="date" name="date" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">Time slot</label>
+      <select name="slot_id" class="form-select" required>
+        {% for s in slots %}<option value="{{ s.slot_id }}">{{ s.label }}</option>{% endfor %}
+      </select></div>
+    <div class="col-md-3"><label class="form-label">Purpose</label>
+      <input name="purpose" class="form-control" required></div>
+    <div class="col-12"><button class="btn btn-dark">Request booking</button></div>
+  </form>
+</div></div>
+
+<h5>Check free slots (next 7 days)</h5>
+<form method="get" class="mb-3 d-flex gap-2">
+  <select name="lab_id" class="form-select w-auto">
+    {% for l in labs %}<option value="{{ l.lab_id }}" {% if selected|string == l.lab_id|string %}selected{% endif %}>{{ l.lab_name }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-outline-dark">Show</button>
+</form>
+{% if selected %}
+<table class="table table-sm bg-white">
+  <tr><th>Date</th><th>Free slot</th></tr>
+  {% for a in available %}<tr><td>{{ a.slot_date }}</td><td>{{ a.label }}</td></tr>
+  {% else %}<tr><td colspan="2">No free slots</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Maintenance Tickets</h3>
+<div class="table-responsive"><table class="table bg-white align-middle">
+  <tr><th>#</th><th>Equipment</th><th>Issue</th><th>Priority</th><th>Status</th><th>Technician</th><th>Action</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.ticket_id }}</td><td>{{ r.equip_name }}<br><small class="text-muted">{{ r.lab_name }}</small></td>
+    <td>{{ r.issue }}<br><small class="text-muted">by {{ r.reported_by }}</small></td>
+    <td>{{ r.priority }}</td>
+    <td><span class="badge bg-{{ {'Open':'danger','In Progress':'warning','Resolved':'success'}[r.status] }}">{{ r.status }}</span></td>
+    <td>{{ r.technician or '-' }}</td>
+    <td>
+      {% if r.status == 'Open' and session.role == 'Admin' %}
+      <form method="post" action="{{ url_for('assign', ticket_id=r.ticket_id) }}" class="d-flex gap-1"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select name="tech_id" class="form-select form-select-sm">
+          {% for t in techs %}<option value="{{ t.tech_id }}">{{ t.name }}</option>{% endfor %}
+        </select><button class="btn btn-sm btn-dark">Assign</button>
+      </form>
+      {% elif r.status != 'Resolved' and (session.role == 'Admin' or r.tech_user == session.user_id) %}
+      <form method="post" action="{{ url_for('resolve', ticket_id=r.ticket_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-success">Mark resolved</button></form>
+      {% endif %}
+    </td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}
